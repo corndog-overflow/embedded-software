@@ -1,0 +1,32 @@
+-------------------------------------------------------------------
+Profiling Results
+-------------------------------------------------------------------
+For 1000 iterations:
+qsort_large spends <94.14>% of its time executing the function <compare> based on the flat profile.
+
+
+-------------------------------------------------------------------
+Optimization
+-------------------------------------------------------------------
+
++-----------------------+--------------------+--------------------+
+|Optimizations          |Time on eng-grid    |Time on BeagleBone  |
++-----------------------+--------------------+--------------------+
+|Default                | 0m0.059s           | 0m0.720s           |
++-----------------------+--------------------+--------------------+
+|myOptimization1        | 0m0.055s           | 0m0.620s           |
++-----------------------+--------------------+--------------------+
+|myOptimization2        | 0m0.050s           | 0m0.510s           |
++-----------------------+--------------------+--------------------+
+|Optional 1 & 2 combined| 0m0.048s           | 0m0.490s           |
++-----------------------+--------------------+--------------------+
+
+myOptimization1: I set the optimization flag to O3 which will employ the most
+aggressive optimization strategies to reduce execution time.
+
+myOptimization2: A combination of code optimizations to qsort_large.c that
+includes loop unrolling by 4, avoiding pow() function, and using arrow notation
+instead of pointer.
+
+Difference btw grid and embedded: The beaglebone appears to execute our code
+slower by a approximately a factor of 10 compared to the eng-grid computers
